@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karyotica Labs · Sustainable Biostimulants</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2D6A4F;
+            --secondary: #A7C957;
+            --accent: #E9C46A;
+            --dark: #1E3A5F;
+            --light: #F8F9FA;
+            --white: #FFFFFF;
+            --gray: #6c757d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--dark);
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--secondary);
+            margin: 15px auto 0;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e4f3a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(45,106,79,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            padding: 15px 0;
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .preorder-badge {
+            background: var(--accent);
+            color: var(--dark);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #fff, var(--light));
+            padding: 60px 0;
+        }
+
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+            position: relative;
+        }
+
+        .hero h1 span:after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--secondary);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInUp 1s ease 0.3s both;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: -10px;
+            left: -10px;
+            background: var(--primary);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero-badge strong {
+            color: var(--accent);
+            font-size: 1.5rem;
+        }
+
+        /* ===== CAROUSEL ===== */
+        .carousel-section {
+            padding: 60px 0;
+            background: var(--white);
+        }
+
+        .carousel-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .carousel-slide {
+            display: none;
+            text-align: center;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .carousel-slide.active {
+            display: block;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            max-width: 400px;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .carousel-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .indicator {
+            width: 40px;
+            height: 4px;
+            background: #ddd;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .indicator.active {
+            background: var(--primary);
+            width: 60px;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        .carousel-btn.prev { left: -20px; }
+        .carousel-btn.next { right: -20px; }
+
+        /* ===== TRUST BADGES ===== */
+        .trust-badges {
+            padding: 40px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        .badges-grid {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .badge-item {
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .badge-item:nth-child(1) { animation-delay: 0.1s; }
+        .badge-item:nth-child(2) { animation-delay: 0.3s; }
+        .badge-item:nth-child(3) { animation-delay: 0.5s; }
+
+        .badge-item img {
+            height: 100px;
+            width: auto;
+            margin-bottom: 15px;
+            transition: transform 0.3s;
+        }
+
+        .badge-item img:hover {
+            transform: scale(1.1);
+        }
+
+        .badge-item span {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary), #1e4f3a);
+            color: white;
+            padding: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.3s; }
+        .stat-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .stat-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* ===== SCIENCE SECTION ===== */
+        .science-section {
+            background: var(--light);
+        }
+
+        .science-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .science-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .science-card:nth-child(1) { animation-delay: 0.1s; }
+        .science-card:nth-child(2) { animation-delay: 0.3s; }
+        .science-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .science-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .science-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .science-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        /* ===== BEFORE/AFTER SECTION ===== */
+        .comparison-section {
+            background: white;
+        }
+
+        .comparison-image {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .comparison-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .comparison-caption {
+            display: flex;
+            justify-content: space-between;
+            max-width: 800px;
+            margin: 20px auto 0;
+            padding: 0 20px;
+        }
+
+        .caption-item {
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .badge.before {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge.after {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ===== PRODUCTS SECTION ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            text-align: center;
+            padding: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.3s; }
+        .product-card:nth-child(3) { animation-delay: 0.5s; }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(45,106,79,0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            max-width: 200px;
+            height: 200px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .product-card h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        /* ===== TEAM SECTION ===== */
+        .team-section {
+            background: var(--light);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .team-card:nth-child(1) { animation-delay: 0.1s; }
+        .team-card:nth-child(2) { animation-delay: 0.2s; }
+        .team-card:nth-child(3) { animation-delay: 0.3s; }
+        .team-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.1);
+        }
+
+        .team-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .team-info h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .team-info p {
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* ===== PRE-ORDER SECTION ===== */
+        .preorder-section {
+            background: linear-gradient(135deg, var(--primary), #1e4f3a);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .preorder-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .discount-badge {
+            background: var(--accent);
+            color: var(--dark);
+            display: inline-block;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 30px 0;
+            animation: pulse 2s infinite;
+        }
+
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            min-width: 100px;
+        }
+
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        .preorder-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .preorder-form input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+
+        .preorder-form button {
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .preorder-form button:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            height: 50px;
+            filter: brightness(0) invert(1);
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin: 10px 0;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero .container,
+            .stats-grid,
+            .science-grid,
+            .products-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .countdown {
+                flex-wrap: wrap;
+            }
+
+            .preorder-form {
+                flex-direction: column;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <img src="images/logo.png" alt="Karyotica Labs" class="logo" onerror="this.src='https://via.placeholder.com/150x50/2D6A4F/white?text=Karyotica'">
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#science">Technology</a>
+                    <a href="#products">Products</a>
+                    <a href="#team">Team</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="preorder-badge">⚡ Pre-order: Save 20%</div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1><span>Sustainable Biostimulants</span> for a Greener Way to Farm</h1>
+                <p>Turn agricultural byproducts into powerful biostimulants using our cutting-edge enzyme-associated microbial fermentation process.</p>
+                <div class="hero-buttons">
+                    <a href="#preorder" class="btn btn-primary">Pre-order Grow Fast</a>
+                    <a href="#science" class="btn btn-outline">Discover Technology</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="images/grow-fast-bag.png" alt="Grow Fast Product" onerror="this.src='https://via.placeholder.com/400x400/A7C957/1E3A5F?text=Grow+Fast'">
+                <div class="hero-badge"><strong>+20%</strong> Avg Yield</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Badges -->
+    <div class="trust-badges">
+        <div class="container">
+            <div class="badges-grid">
+                <div class="badge-item">
+                    <img src="images/badge-organic-certified.png" alt="Organic Certified" onerror="this.src='https://via.placeholder.com/100x100/2D6A4F/white?text=Organic'">
+                    <span>Organic Certified</span>
+                </div>
+                <div class="badge-item">
+                    <img src="images/badge-non-gmo.png" alt="Non-GMO Verified" onerror="this.src='https://via.placeholder.com/100x100/1E3A5F/white?text=Non-GMO'">
+                    <span>Non-GMO Verified</span>
+                </div>
+                <div class="badge-item">
+                    <img src="images/badge-science-approved.png" alt="Science Approved" onerror="this.src='https://via.placeholder.com/100x100/E9C46A/1E3A5F?text=Science'">
+                    <span>Science Approved</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-number">20</div>
+                    <div class="stat-label">Average Yield Increase</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧪</div>
+                    <div class="stat-number">50</div>
+                    <div class="stat-label">Less Fertilizer Needed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌱</div>
+                    <div class="stat-number">80</div>
+                    <div class="stat-label">Natural Ingredients</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Science Section -->
+    <section class="science-section" id="science">
+        <div class="container">
+            <h2 class="section-title">Our Technology</h2>
+            <div class="science-grid">
+                <div class="science-card">
+                    <div class="science-icon">🧪</div>
+                    <h3>Enzyme Fermentation</h3>
+                    <p>Cutting-edge process maximizing bioavailability of nutrients</p>
+                </div>
+                <div class="science-card">
+                    <div class="science-icon">🔄</div>
+                    <h3>Upcycled Byproducts</h3>
+                    <p>Transforming agricultural waste into valuable inputs</p>
+                </div>
+                <div class="science-card">
+                    <div class="science-icon">🌱</div>
+                    <h3>Proven Results</h3>
+                    <p>20% higher yields with 50% less fertilizer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Carousel Section -->
+    <section class="carousel-section">
+        <div class="container">
+            <h2 class="section-title">Product Showcase</h2>
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="images/grow-fast-bag.png" alt="Grow Fast" onerror="this.src='https://via.placeholder.com/400x400/A7C957/1E3A5F?text=Grow+Fast'">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/amino-acid-powder.png" alt="Amino Acid" onerror="this.src='https://via.placeholder.com/400x400/E9C46A/1E3A5F?text=Amino+Acid'">
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/thrive.jpg.png" alt="Thrive" onerror="this.src='https://via.placeholder.com/400x400/2D6A4F/white?text=Thrive'">
+                </div>
+                
+                <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+                <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+                
+                <div class="carousel-indicators">
+                    <span class="indicator active" onclick="currentSlide(1)"></span>
+                    <span class="indicator" onclick="currentSlide(2)"></span>
+                    <span class="indicator" onclick="currentSlide(3)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Before/After Section -->
+    <section class="comparison-section">
+        <div class="container">
+            <h2 class="section-title">See the Difference</h2>
+            <div class="comparison-image">
+                <img src="images/Drought vs abundance in cornfield.png" alt="Before and After" onerror="this.src='https://via.placeholder.com/800x400/1E3A5F/white?text=Before+vs+After'">
+            </div>
+            <div class="comparison-caption">
+                <div class="caption-item">
+                    <span class="badge before">Before</span>
+                    <p>Conventional farming</p>
+                </div>
+                <div class="caption-item">
+                    <span class="badge after">After</span>
+                    <p>With Karyotica</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Products</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="images/grow-fast-bag.png" alt="Grow Fast" onerror="this.src='https://via.placeholder.com/200x200/A7C957/1E3A5F?text=Grow+Fast'">
+                    <h3>Grow Fast</h3>
+                    <p>Accelerated growth biostimulant</p>
+                    <a href="#preorder" class="btn btn-primary">Pre-order</a>
+                </div>
+                <div class="product-card">
+                    <img src="images/amino-acid-powder.png" alt="Amino Acid" onerror="this.src='https://via.placeholder.com/200x200/E9C46A/1E3A5F?text=Amino+Acid'">
+                    <h3>Amino Acid Complex</h3>
+                    <p>Pure crystalline amino acids</p>
+                    <a href="#" class="btn btn-outline">Learn More</a>
+                </div>
+                <div class="product-card">
+                    <img src="images/thrive.jpg.png" alt="Thrive" onerror="this.src='https://via.placeholder.com/200x200/2D6A4F/white?text=Thrive'">
+                    <h3>Thrive Series</h3>
+                    <p>Complete plant nutrition</p>
+                    <a href="#" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+        <div class="container">
+            <h2 class="section-title">Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="images/Aaron Dublenko.png" alt="Aaron Dublenko" onerror="this.src='https://via.placeholder.com/300x300/1E3A5F/white?text=Aaron'">
+                    </div>
+                    <div class="team-info">
+                        <h4>Aaron Dublenko</h4>
+                        <p>Founder & CEO</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="images/Bill Baillie.png" alt="Bill Baillie" onerror="this.src='https://via.placeholder.com/300x300/2D6A4F/white?text=Bill'">
+                    </div>
+                    <div class="team-info">
+                        <h4>Bill Baillie</h4>
+                        <p>Head of Research</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="images/Dr. Raphael Ofoe.png" alt="Dr. Raphael Ofoe" onerror="this.src='https://via.placeholder.com/300x300/A7C957/1E3A5F?text=Raphael'">
+                    </div>
+                    <div class="team-info">
+                        <h4>Dr. Raphael Ofoe</h4>
+                        <p>Lead Scientist</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-image">
+                        <img src="images/Scientists working in a lab.png" alt="Research Team" onerror="this.src='https://via.placeholder.com/300x300/E9C46A/1E3A5F?text=Team'">
+                    </div>
+                    <div class="team-info">
+                        <h4>Research Team</h4>
+                        <p>Innovation Lab</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-order Section -->
+    <section class="preorder-section" id="preorder">
+        <div class="container">
+            <h2>Limited Time Pre-order</h2>
+            <p>Be among the first to access Grow Fast and secure early-bird savings!</p>
+            <div class="discount-badge">20% OFF - First 100 Orders</div>
+            
+            <div class="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">07</div>
+                    <div>Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">23</div>
+                    <div>Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">59</div>
+                    <div>Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">59</div>
+                    <div>Seconds</div>
+                </div>
+            </div>
+            
+            <form class="preorder-form" id="preorderForm">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Reserve My Spot</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img src="images/logo.png" alt="Karyotica Labs" class="footer-logo" onerror="this.src='https://via.placeholder.com/150x50/FFFFFF/2D6A4F?text=Karyotica'">
+                    <p>Advancing sustainable agriculture through biotechnology.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Products</h4>
+                    <ul>
+                        <li><a href="#">Grow Fast</a></li>
+                        <li><a href="#">Amino Acid Complex</a></li>
+                        <li><a href="#">Thrive Series</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Team</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li>info@karyotica.ca</li>
+                        <li>1-800-XXX-XXXX</li>
+                        <li>Saskatoon, Canada</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Karyotica Labs. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Carousel functionality
+        let slideIndex = 1;
+        
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            if (!slides.length) return;
+            
+            if (n > slides.length) slideIndex = 1;
+            if (n < 1) slideIndex = slides.length;
+            
+            slides.forEach(slide => slide.classList.remove('active'));
+            indicators.forEach(ind => ind.classList.remove('active'));
+            
+            slides[slideIndex - 1].classList.add('active');
+            indicators[slideIndex - 1].classList.add('active');
+        }
+        
+        window.changeSlide = function(n) {
+            showSlide(slideIndex += n);
+        };
+        
+        window.currentSlide = function(n) {
+            showSlide(slideIndex = n);
+        };
+        
+        // Auto advance
+        setInterval(() => {
+            showSlide(slideIndex += 1);
+        }, 5000);
+        
+        // Countdown timer
+        function updateCountdown() {
+            const days = document.getElementById('days');
+            const hours = document.getElementById('hours');
+            const minutes = document.getElementById('minutes');
+            const seconds = document.getElementById('seconds');
+            
+            if (!days) return;
+            
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 7);
+            
+            const now = new Date();
+            const diff = targetDate - now;
+            
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            days.textContent = String(d).padStart(2, '0');
+            hours.textContent = String(h).padStart(2, '0');
+            minutes.textContent = String(m).padStart(2, '0');
+            seconds.textContent = String(s).padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Form handler
+        document.getElementById('preorderForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! We\'ll contact you with pre-order instructions.');
+            this.reset();
+        });
+        
+        // Animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        document.querySelectorAll('.stat-card, .science-card, .product-card, .team-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
